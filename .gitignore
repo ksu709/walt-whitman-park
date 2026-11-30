@@ -1,2 +1,7 @@
 __pycache__/
 *.pyc
+
+# Private client/timesheet data - keep out of the PUBLIC repo
+timesheets/
+templates/
+deliverables/
