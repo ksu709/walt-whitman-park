@@ -39,6 +39,12 @@ The user's real formats are in `templates/` (sample timesheet and sample PO file
 - Update `TOTAL INVOICED TO DATE` = sum of all amounts. Show the before/after value.
 - Never guess a rate. Use the rate in `projects.csv`; if it is blank, ask and then save it.
 
+## SharePoint (source of truth when the Microsoft 365 connector is available)
+- Work ONLY inside the user's folder `00. TIMESHEETS/<employee name>` on the FZAD team site: `TIME SHEETS/2026/Wnn.xlsx` and `INVOICES/2026/PO 26-000 - <JOB NAME>.xlsx`. Never open other folders (staff contracts, other people's files, project sites) even if search returns them.
+- Read the current week's `Wnn.xlsx` first: the user may have typed entries already. Add to it; never drop their entries.
+- Edit their real .xlsx with openpyxl so formatting and formulas (daily SUM, weekly TOTAL, PO `=C*D` and `TOTAL INVOICED TO DATE`) stay intact. Never rebuild a workbook from text. Before overwriting a SharePoint file, show the change and get the user's OK.
+- Job names must match the PO file names exactly; flag typos (e.g. "CURCH", "LEMLIE", "ST.THOMAS - SCHOOL", trailing spaces).
+
 ## Daily workflow
 1. The user sends today's notes (date may be implied: assume today, and say which date you used).
 2. Rewrite them, assign them to jobs, assign hours, check the day = 9.00.
