@@ -93,6 +93,10 @@ def edit_cells(src, dst, changes):
         if not m:
             sys.exit('cell not found: ' + ref)
         attrs = re.sub(r'\s*t="[^"]*"', '', m.group(1))
+        if isinstance(text, (int, float)):  # numbers (e.g. hours) stay numbers
+            sheet = sheet[:m.start()] + '<c r="%s"%s><v>%s</v></c>' % (ref, attrs, text) + sheet[m.end():]
+            changes.setdefault('formulas', {})
+            continue
         sheet = sheet[:m.start()] + '<c r="%s"%s t="s"><v>%d</v></c>' % (ref, attrs, n + len(texts)) + sheet[m.end():]
         texts.append(text)
     for ref, f in changes.get('formulas', {}).items():
@@ -102,7 +106,7 @@ def edit_cells(src, dst, changes):
     if texts:
         files['xl/sharedStrings.xml'] = add_strings(ss, n, texts).encode()
     files[SHEET] = sheet.encode()
-    if changes.get('formulas'):
+    if 'formulas' in changes:
         force_recalc(files)
     save(z, files, dst)
     print('edited %d text cells, %d formulas' % (len(texts), len(changes.get('formulas', {}))))
